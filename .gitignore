@@ -1,0 +1,30 @@
+# 密钥与本地数据，永不提交
+.env
+models/
+data/docs/*
+!data/docs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# 编辑器 / 内部工作区
+.vscode/
+.idea/
+.DS_Store
+.trae/
+.screenshots/
+
+# 与本项目无关的本地工具
+tools/
+
+# 运行产物
+*.log
+logs/
+data/*.db
+data/*.db-*

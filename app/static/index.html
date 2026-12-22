@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Eka Lab · AI 应用控制台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/><path d="M8 8h8M8 12h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-token" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h5a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.7-1L20 12M4 12l2.2 5a7 7 0 0 0 11.7-1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M9 6h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z"/><path d="M11 12h10M11 16h6M11 20h8"/><circle cx="23" cy="23" r="5"/></svg>
+        </span>
+        <span class="brand-text"><strong>Eka Lab</strong><small>AI 应用控制台</small></span>
+      </div>
+
+      <div class="environment-chip">
+        <span class="env-dot"></span>
+        <span>面试演示环境</span>
+        <span class="env-version">v1.0</span>
+      </div>
+
+      <nav class="side-nav" aria-label="主导航">
+        <p class="nav-label">能力展示</p>
+        <button class="nav-item is-active" type="button" data-view="chat" aria-current="page">
+          <svg class="icon"><use href="#i-chat"></use></svg><span>对话工作台</span><span class="nav-indicator"></span>
+        </button>
+        <button class="nav-item" type="button" data-view="knowledge">
+          <svg class="icon"><use href="#i-book"></use></svg><span>知识库</span><span class="nav-indicator"></span>
+        </button>
+        <button class="nav-item" type="button" data-view="evaluation">
+          <svg class="icon"><use href="#i-chart"></use></svg><span>评测与监控</span><span class="nav-indicator"></span>
+        </button>
+        <button class="nav-item" type="button" data-view="architecture">
+          <svg class="icon"><use href="#i-layers"></use></svg><span>架构与演示</span><span class="nav-indicator"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="runtime-card">
+          <div class="runtime-head"><span class="runtime-dot" id="sidebar-status-dot"></span><span>运行状态</span><span id="sidebar-status-text">检测中</span></div>
+          <dl>
+            <div><dt>数据后端</dt><dd id="sidebar-backend">—</dd></div>
+            <div><dt>回答引擎</dt><dd id="sidebar-engine">—</dd></div>
+            <div><dt>向量提供方</dt><dd id="sidebar-embedding" class="ellipsis" title="">—</dd></div>
+            <div><dt>租户 / 角色</dt><dd id="sidebar-identity" class="ellipsis" title="">—</dd></div>
+          </dl>
+          <button class="auth-trigger" id="auth-button" type="button"><svg class="icon"><use href="#i-shield"></use></svg><span>API Key / 访问身份</span></button>
+        </div>
+        <a class="docs-link" href="/docs" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-external"></use></svg><span>Swagger API 文档</span><svg class="icon arrow"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-context">
+          <span class="topbar-product">Eka AI Agent Platform</span>
+          <span class="topbar-separator">/</span>
+          <strong id="topbar-title">对话工作台</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="engine-badge" id="global-engine"><span class="badge-dot"></span><span id="global-engine-text">引擎检测中</span></span>
+          <div class="health-pill" id="global-health" title="等待健康检查">
+            <span class="health-dot"></span><span id="global-health-text">连接中</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="view is-visible" id="view-chat" data-view-panel="chat">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>AGENT WORKSPACE</div>
+              <h1>对话工作台</h1>
+              <p>从知识问答到工具调用，逐跳查看答案依据、执行轨迹与运行成本。</p>
+            </div>
+            <div class="page-heading-meta">
+              <span class="subtle-badge"><svg class="icon"><use href="#i-shield"></use></svg>引用可追溯</span>
+            </div>
+          </div>
+
+          <div class="chat-layout">
+            <section class="card chat-card" aria-label="智能体对话">
+              <div class="chat-header">
+                <div class="mode-switch" role="group" aria-label="Agent 模式">
+                  <button class="mode-button is-active" type="button" data-mode="single" aria-pressed="true">
+                    <svg class="icon"><use href="#i-cpu"></use></svg><span>单 Agent</span>
+                  </button>
+                  <button class="mode-button" type="button" data-mode="multi" aria-pressed="false">
+                    <svg class="icon"><use href="#i-route"></use></svg><span>多智能体</span>
+                  </button>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="new-chat-button" type="button">
+                  <svg class="icon"><use href="#i-plus"></use></svg>新建会话
+                </button>
+              </div>
+
+              <div class="chat-messages" id="chat-messages" aria-live="polite" aria-busy="false">
+                <div class="chat-empty" id="chat-empty">
+                  <div class="empty-orbit" aria-hidden="true">
+                    <span></span><svg class="icon"><use href="#i-spark"></use></svg>
+                  </div>
+                  <h2>今天想验证哪项能力？</h2>
+                  <p>选择示例问题，或直接输入。知识问答会返回来源，计算与时间问题会展示工具轨迹。</p>
+                  <div class="prompt-grid">
+                    <button class="prompt-card" type="button" data-question="入职满三年有几天年假？">
+                      <span class="prompt-icon teal"><svg class="icon"><use href="#i-book"></use></svg></span>
+                      <span><strong>制度检索</strong><small>入职满三年年假</small></span>
+                      <svg class="icon prompt-arrow"><use href="#i-arrow-right"></use></svg>
+                    </button>
+                    <button class="prompt-card" type="button" data-question="报销交通费需要哪些材料？">
+                      <span class="prompt-icon indigo"><svg class="icon"><use href="#i-search"></use></svg></span>
+                      <span><strong>引用回答</strong><small>报销交通费材料</small></span>
+                      <svg class="icon prompt-arrow"><use href="#i-arrow-right"></use></svg>
+                    </button>
+                    <button class="prompt-card" type="button" data-question="帮我计算 250*3">
+                      <span class="prompt-icon amber"><svg class="icon"><use href="#i-tool"></use></svg></span>
+                      <span><strong>工具调用</strong><small>计算 250 × 3</small></span>
+                      <svg class="icon prompt-arrow"><use href="#i-arrow-right"></use></svg>
+                    </button>
+                    <button class="prompt-card" type="button" data-question="公司食堂几点开放？">
+                      <span class="prompt-icon blue"><svg class="icon"><use href="#i-clock"></use></svg></span>
+                      <span><strong>边界与拒答</strong><small>公司食堂开放时间</small></span>
+                      <svg class="icon prompt-arrow"><use href="#i-arrow-right"></use></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="message-list" id="message-list"></div>
+              </div>
+
+              <div class="chat-composer">
+                <form id="chat-form">
+                  <label class="sr-only" for="chat-input">输入问题</label>
+                  <textarea id="chat-input" rows="1" maxlength="1000" placeholder="输入问题（最多 1000 字），例如：入职满三年有几天年假？" required></textarea>
+                  <div class="composer-bottom">
+                    <div class="composer-hint">
+                      <span class="key-hint">Enter</span> 发送<span class="hint-dot">·</span><span class="key-hint">Shift + Enter</span> 换行
+                    </div>
+                    <button class="btn btn-primary send-button" id="send-button" type="submit" disabled>
+                      <span class="btn-spinner" aria-hidden="true"></span>
+                      <svg class="icon"><use href="#i-send"></use></svg>
+                      <span class="btn-label">发送</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <aside class="chat-aside" aria-label="本次运行信息">
+              <section class="card side-card run-card">
+                <div class="card-header compact">
+                  <div><h2>本次运行</h2><p>最新一次问答的可观测数据</p></div>
+                  <span class="live-dot" title="随回答更新"></span>
+                </div>
+                <div id="run-panel" class="run-panel">
+                  <div class="aside-empty">
+                    <span class="aside-empty-icon"><svg class="icon"><use href="#i-activity"></use></svg></span>
+                    <p>发送问题后，这里会显示延迟、Token、步数与路由。</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card side-card">
+                <div class="card-header compact">
+                  <div><h2>知识库概览</h2><p>当前连接的数据后端</p></div>
+                  <svg class="icon header-icon"><use href="#i-database"></use></svg>
+                </div>
+                <div class="mini-stats">
+                  <div><strong id="chat-documents">—</strong><span>文档</span></div>
+                  <div><strong id="chat-chunks">—</strong><span>分块</span></div>
+                  <div><strong id="chat-queries">—</strong><span>问答</span></div>
+                </div>
+                <div class="backend-note"><span class="backend-dot"></span><span id="chat-backend-note">等待后端统计</span></div>
+              </section>
+
+              <section class="demo-tip">
+                <span class="tip-label"><svg class="icon"><use href="#i-spark"></use></svg>演示建议</span>
+                <p>同一问题分别用单 Agent 与多智能体提问，对比工具调用和 Supervisor 分诊轨迹。</p>
+                <button type="button" class="text-button" data-go-view="architecture">查看 3–5 分钟讲稿<svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-knowledge" data-view-panel="knowledge" hidden>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>KNOWLEDGE & RETRIEVAL</div>
+              <h1>知识库</h1>
+              <p>管理文档入库，拆解向量、BM25、RRF、精排与 Parent 回溯的每一级排名。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" id="refresh-documents" type="button"><svg class="icon"><use href="#i-refresh"></use></svg><span class="btn-label">刷新</span></button>
+              <button class="btn btn-danger-ghost" id="reset-demo-button" type="button"><svg class="icon"><use href="#i-trash"></use></svg>重置演示数据</button>
+            </div>
+          </div>
+
+          <div class="metric-grid knowledge-metrics" id="knowledge-stats">
+            <article class="metric-card"><div class="metric-top"><span>文档总数</span><span class="metric-icon teal"><svg class="icon"><use href="#i-file"></use></svg></span></div><strong id="stat-documents">—</strong><small>已入库的原始文档</small></article>
+            <article class="metric-card"><div class="metric-top"><span>分块总数</span><span class="metric-icon indigo"><svg class="icon"><use href="#i-layers"></use></svg></span></div><strong id="stat-chunks">—</strong><small>Child + Parent 层级</small></article>
+            <article class="metric-card"><div class="metric-top"><span>累计问答</span><span class="metric-icon blue"><svg class="icon"><use href="#i-chat"></use></svg></span></div><strong id="stat-queries">—</strong><small>已记录的查询日志</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Embedding</span><span class="metric-icon amber"><svg class="icon"><use href="#i-cpu"></use></svg></span></div><strong class="metric-text" id="stat-embedding">—</strong><small id="stat-backend">等待服务健康检查</small></article>
+          </div>
+
+          <div class="knowledge-grid">
+            <section class="card documents-card">
+              <div class="card-header">
+                <div><h2>文档列表</h2><p id="documents-subtitle">正在读取当前知识库</p></div>
+                <span class="count-badge" id="documents-count">0 篇</span>
+              </div>
+              <div id="documents-body" class="documents-body">
+                <div class="loading-block"><span class="spinner"></span><p>正在加载文档…</p></div>
+              </div>
+            </section>
+
+            <section class="card upload-card">
+              <div class="card-header compact">
+                <div><h2>上传文档</h2><p>解析后自动完成父子分块与向量化</p></div>
+                <svg class="icon header-icon"><use href="#i-upload"></use></svg>
+              </div>
+              <form id="upload-form">
+                <label class="dropzone" id="dropzone" for="document-file">
+                  <input id="document-file" name="file" type="file" accept=".txt,.md,.pdf,.docx,.html" hidden>
+                  <span class="upload-illustration"><svg class="icon"><use href="#i-upload"></use></svg></span>
+                  <strong id="dropzone-title">点击选择，或拖拽文件到此处</strong>
+                  <span id="dropzone-meta">TXT / MD / PDF / DOCX / HTML · 最大 5 MB</span>
+                </label>
+                <div class="selected-file" id="selected-file" hidden>
+                  <span class="file-icon"><svg class="icon"><use href="#i-file"></use></svg></span>
+                  <span class="selected-file-info"><strong id="selected-file-name"></strong><small id="selected-file-size"></small></span>
+                  <button class="icon-button subtle" id="clear-file" type="button" aria-label="移除已选文件"><svg class="icon"><use href="#i-x"></use></svg></button>
+                </div>
+                <div class="upload-error" id="upload-error" role="alert" hidden></div>
+                <button class="btn btn-primary btn-block" id="upload-button" type="submit" disabled>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <svg class="icon"><use href="#i-upload"></use></svg><span class="btn-label">选择文件后上传</span>
+                </button>
+              </form>
+              <div class="upload-footnote"><svg class="icon"><use href="#i-info"></use></svg><span>相同内容可能被去重；入库耗时取决于解析与向量化。</span></div>
+            </section>
+          </div>
+
+          <section class="card retrieval-card">
+            <div class="card-header retrieval-header">
+              <div><h2>检索链路调试</h2><p>执行一次查询，沿流水线检查候选排名、融合分数与 Parent 上下文。</p></div>
+              <span class="pipeline-badge"><span class="pipeline-dot"></span>Child 精准召回 → Parent 上下文补全</span>
+            </div>
+            <form class="retrieval-search" id="retrieval-form">
+              <span class="search-input-icon"><svg class="icon"><use href="#i-search"></use></svg></span>
+              <label class="sr-only" for="retrieval-query">检索问题</label>
+              <input id="retrieval-query" type="search" placeholder="输入关键词或问题，例如：年假天数与入职年限" required maxlength="1000">
+              <label class="sr-only" for="retrieval-top-k">召回数量</label>
+              <select id="retrieval-top-k" title="Top K">
+                <option value="5">Top 5</option>
+                <option value="10" selected>Top 10</option>
+                <option value="20">Top 20</option>
+              </select>
+              <button class="btn btn-primary" id="retrieval-button" type="submit"><span class="btn-spinner"></span><svg class="icon"><use href="#i-search"></use></svg><span class="btn-label">运行检索</span></button>
+            </form>
+            <div class="retrieval-examples">
+              <span>试试：</span>
+              <button type="button" data-retrieval-query="入职满三年年假有几天">年假规则</button>
+              <button type="button" data-retrieval-query="交通费报销需要什么材料">交通费报销</button>
+              <button type="button" data-retrieval-query="差旅住宿标准">差旅住宿标准</button>
+            </div>
+
+            <div class="retrieval-workspace">
+              <div class="stage-tabs" id="retrieval-tabs" role="tablist" aria-label="检索阶段">
+                <button class="stage-tab is-active" type="button" role="tab" aria-selected="true" data-stage="vector"><span class="stage-index">01</span><span><strong>向量召回</strong><small>语义相似度</small></span><span class="stage-count" data-stage-count="vector">—</span></button>
+                <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="keyword"><span class="stage-index">02</span><span><strong>BM25</strong><small>关键词精确匹配</small></span><span class="stage-count" data-stage-count="keyword">—</span></button>
+                <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="rrf"><span class="stage-index">03</span><span><strong>RRF 融合</strong><small>倒数排名融合</small></span><span class="stage-count" data-stage-count="rrf">—</span></button>
+                <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="reranked"><span class="stage-index">04</span><span><strong>精排</strong><small>Query-Document 相关性</small></span><span class="stage-count" data-stage-count="reranked">—</span></button>
+                <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="parents"><span class="stage-index">05</span><span><strong>Parent 回溯</strong><small>补全上下文</small></span><span class="stage-count" data-stage-count="parents">—</span></button>
+              </div>
+              <div class="retrieval-result-panel">
+                <div class="retrieval-result-head">
+                  <div><strong id="retrieval-stage-title">等待检索</strong><span id="retrieval-stage-description">运行查询后查看该阶段结果</span></div>
+                  <code id="retrieval-query-echo">query: —</code>
+                </div>
+                <div id="retrieval-results" class="retrieval-results">
+                  <div class="empty-state compact-empty">
+                    <span class="empty-state-icon"><svg class="icon"><use href="#i-route"></use></svg></span>
+                    <h3>检索证据将在这里展开</h3>
+                    <p>可依次切换五个阶段，核对每个 chunk 的排名、分数与 Parent 的 child_ids。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-evaluation" data-view-panel="evaluation" hidden>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>EVALUATION & OBSERVABILITY</div>
+              <h1>评测与监控</h1>
+              <p>用可复现的检索指标验证召回质量，并从延迟、Token 与日志观察每次问答。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" id="refresh-monitor" type="button"><svg class="icon"><use href="#i-refresh"></use></svg><span class="btn-label">刷新监控</span></button>
+            </div>
+          </div>
+
+          <section class="card eval-runner">
+            <div class="eval-controls">
+              <div class="eval-intro">
+                <span class="section-kicker">LIVE EVALUATION</span>
+                <h2>本次检索评测</h2>
+                <p>按数据集顺序取前 N 条可答问题，实时计算指标；结果不写入历史 JSON。</p>
+              </div>
+              <form class="eval-form" id="eval-form">
+                <label for="eval-limit">样本数</label>
+                <input id="eval-limit" type="number" min="1" max="41" step="1" value="10" inputmode="numeric">
+                <div class="quick-numbers" role="group" aria-label="快捷样本数">
+                  <button type="button" data-eval-limit="10">10</button>
+                  <button type="button" data-eval-limit="20">20</button>
+                  <button type="button" data-eval-limit="41">41</button>
+                </div>
+                <button class="btn btn-primary" id="run-eval-button" type="submit"><span class="btn-spinner"></span><svg class="icon"><use href="#i-chart"></use></svg><span class="btn-label">运行评测</span></button>
+              </form>
+            </div>
+            <div class="eval-progress" id="eval-progress" hidden><span class="indeterminate-bar"></span><span id="eval-progress-text">正在检索并计算指标…</span></div>
+            <div class="metric-grid eval-metrics">
+              <article class="metric-card accent-teal"><div class="metric-top"><span>Recall@1</span><span class="metric-icon teal"><svg class="icon"><use href="#i-target"></use></svg></span></div><strong id="eval-recall1">—</strong><small>首位命中的问题占比</small></article>
+              <article class="metric-card"><div class="metric-top"><span>Recall@3</span><span class="metric-icon indigo"><svg class="icon"><use href="#i-search"></use></svg></span></div><strong id="eval-recall3">—</strong><small>Top 3 内包含答案证据</small></article>
+              <article class="metric-card"><div class="metric-top"><span>MRR</span><span class="metric-icon blue"><svg class="icon"><use href="#i-route"></use></svg></span></div><strong id="eval-mrr">—</strong><small>首个相关结果排名倒数</small></article>
+              <article class="metric-card"><div class="metric-top"><span>平均检索延迟</span><span class="metric-icon amber"><svg class="icon"><use href="#i-clock"></use></svg></span></div><strong id="eval-latency">—</strong><small id="eval-sample-note">等待运行样本</small></article>
+            </div>
+            <div class="eval-scope" id="eval-scope"><svg class="icon"><use href="#i-info"></use></svg><span>口径：仅统计可答检索样本，不包含答案准确率与拒答正确率。</span></div>
+            <div id="eval-results" class="eval-results">
+              <div class="empty-state compact-empty"><span class="empty-state-icon"><svg class="icon"><use href="#i-chart"></use></svg></span><h3>还没有本次运行结果</h3><p>运行 10 条快速检查或 41 条独立检索集；“本次结果”和下方“历史参考”分开展示，不承诺跨环境复现历史数字。</p></div>
+            </div>
+          </section>
+
+          <div class="section-heading-row">
+            <div><span class="section-kicker">HISTORICAL REFERENCE</span><h2>历史评估参考</h2></div>
+            <span class="subtle-badge">原环境结果 · 不承诺跨环境复现</span>
+          </div>
+          <div class="history-grid">
+            <section class="card history-card" id="history-retrieval-card">
+              <div class="card-header"><div><h2>41 条检索评估</h2><p>独立检索金标集 · 不代表端到端问答效果</p></div><span class="history-tag">RETRIEVAL</span></div>
+              <div id="history-retrieval-body"><div class="loading-block"><span class="spinner"></span><p>读取历史结果…</p></div></div>
+            </section>
+            <section class="card history-card" id="history-e2e-card">
+              <div class="card-header"><div><h2>12 条端到端评估</h2><p>10 条可答 + 2 条不可答 · 小样本离线评估</p></div><span class="history-tag indigo">E2E</span></div>
+              <div id="history-e2e-body"><div class="loading-block"><span class="spinner"></span><p>读取历史结果…</p></div></div>
+              <div class="scope-warning"><svg class="icon"><use href="#i-alert"></use></svg><span>其中“可答样本数 10”属于端到端文件内部的检索子集，不能与左侧 41 条检索结果混用。</span></div>
+            </section>
+          </div>
+
+          <div class="section-heading-row monitor-heading">
+            <div><span class="section-kicker">RUNTIME OBSERVABILITY</span><h2>运行监控</h2></div>
+            <span class="monitor-updated" id="monitor-updated">尚未刷新</span>
+          </div>
+          <section class="card monitor-overview-card">
+            <div id="monitor-overview">
+              <div class="loading-block"><span class="spinner"></span><p>正在汇总运行数据…</p></div>
+            </div>
+          </section>
+          <section class="card logs-card">
+            <div class="card-header"><div><h2>最近问答日志</h2><p>问题、引擎、延迟、Token、Agent 与结构化轨迹</p></div><span class="count-badge" id="logs-count">0 条</span></div>
+            <div id="monitor-logs"><div class="loading-block"><span class="spinner"></span><p>正在读取日志…</p></div></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-architecture" data-view-panel="architecture" hidden>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>SYSTEM & DEMO SCRIPT</div>
+              <h1>架构与演示</h1>
+              <p>一张图讲清数据流，按 3–5 分钟路径演示，并主动说明真实边界。</p>
+            </div>
+            <div class="page-heading-meta"><span class="subtle-badge"><span class="pipeline-dot"></span>诚实区分演示与生产</span></div>
+          </div>
+
+          <section class="card architecture-card">
+            <div class="card-header">
+              <div><h2>系统数据流</h2><p>同一套 API 与 Agent 编排，可连接本地演示存储或生产 PostgreSQL/pgvector。</p></div>
+              <span class="architecture-label">REQUEST → EVIDENCE → ANSWER</span>
+            </div>
+            <div class="flow-diagram">
+              <article class="flow-node browser-node">
+                <span class="flow-icon teal"><svg class="icon"><use href="#i-chat"></use></svg></span>
+                <span class="flow-kicker">PRESENTATION</span><h3>浏览器控制台</h3><p>对话 · 知识库 · 评测 · 监控</p><span class="flow-tech">原生 HTML / CSS / JS</span>
+              </article>
+              <span class="flow-arrow"><svg class="icon"><use href="#i-arrow-right"></use></svg><small>HTTP / JSON</small></span>
+              <article class="flow-node api-node">
+                <span class="flow-icon indigo"><svg class="icon"><use href="#i-server"></use></svg></span>
+                <span class="flow-kicker">API LAYER</span><h3>FastAPI</h3><p>鉴权 · 租户隔离 · 限流 · 探针</p><span class="flow-tech">/api/* · RBAC · /metrics</span>
+              </article>
+              <span class="flow-arrow"><svg class="icon"><use href="#i-arrow-right"></use></svg><small>编排 / 检索</small></span>
+              <article class="flow-node agent-node">
+                <span class="flow-icon blue"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+                <span class="flow-kicker">INTELLIGENCE</span><h3>Agent / RAG</h3><p>ReAct · Supervisor · 混合检索</p><span class="flow-tech">LangGraph · Tools · RRF</span>
+              </article>
+              <span class="flow-arrow"><svg class="icon"><use href="#i-arrow-right"></use></svg><small>读写 / 召回</small></span>
+              <div class="storage-stack">
+                <article class="flow-node storage-node demo">
+                  <span class="storage-top"><span class="flow-icon teal"><svg class="icon"><use href="#i-database"></use></svg></span><span class="mode-tag">本地演示</span></span>
+                  <h3>SQLite</h3><p>文档 / 分块 / 日志 / 本地向量</p>
+                </article>
+                <article class="flow-node storage-node prod">
+                  <span class="storage-top"><span class="flow-icon indigo"><svg class="icon"><use href="#i-database"></use></svg></span><span class="mode-tag indigo">生产架构</span></span>
+                  <h3>PostgreSQL + pgvector</h3><p>HNSW 向量索引 · 连接池</p>
+                </article>
+              </div>
+            </div>
+            <div class="flow-footer">
+              <span><svg class="icon"><use href="#i-shield"></use></svg>答案携带来源，不足时拒答</span>
+              <span><svg class="icon"><use href="#i-activity"></use></svg>trace / latency / tokens 全程记录</span>
+              <span><svg class="icon"><use href="#i-route"></use></svg>API Key → 租户隔离 → 审计日志</span>
+            </div>
+          </section>
+
+          <div class="architecture-two-col">
+            <section class="card script-card">
+              <div class="card-header"><div><h2>3–5 分钟演示脚本</h2><p>按“检索证据 → Agent 轨迹 → 多智能体 → 评测边界”的顺序讲解。</p></div><span class="time-badge">约 4 分钟</span></div>
+              <ol class="demo-timeline">
+                <li><span class="time">0:00–0:40</span><div><h3>先给系统定位</h3><p>说明这是 RAG + LangGraph 的企业知识问答项目；指出顶部当前后端、Embedding 与回答引擎，明确是否为 local_demo。</p></div></li>
+                <li><span class="time">0:40–1:30</span><div><h3>知识库：让检索过程可见</h3><p>展示文档与 Parent/Child 分块，运行“年假”检索，依次切换向量、BM25、RRF、精排与 Parent，解释为什么不能只看最终答案。</p></div></li>
+                <li><span class="time">1:30–2:20</span><div><h3>单 Agent：答案、引用与工具</h3><p>提问“入职满三年有几天年假”，展开来源与执行轨迹；再问“250*3”，指出 calculator 的参数、耗时、状态和结果。</p></div></li>
+                <li><span class="time">2:20–3:00</span><div><h3>多智能体：展示分诊差异</h3><p>切换 multi，再问计算或制度问题，展示 route、实际专家和专家工具边界。规则分诊时明确说这是本地演示策略，不是 LLM 自主推理。</p></div></li>
+                <li><span class="time">3:00–3:50</span><div><h3>评测与监控：用数字收口</h3><p>运行当前环境的快速检索评测，再查看下方历史参考；明确本次结果与历史数字可能因 Embedding/配置不同而不同，并区分 12 条端到端小样本与 41 条检索集。</p></div></li>
+                <li><span class="time">3:50–4:20</span><div><h3>主动讲边界</h3><p>说明 SQLite 不是生产向量库、PostgreSQL/pgvector 路径本机未实测、样本量有限，以及 local_demo 与真实 LLM 的差别。</p></div></li>
+              </ol>
+            </section>
+
+            <div class="architecture-side">
+              <section class="card boundary-card">
+                <div class="card-header compact"><div><h2>必须说明的真实边界</h2><p>不把演示能力包装成生产成果</p></div><svg class="icon header-icon warning"><use href="#i-alert"></use></svg></div>
+                <ul class="boundary-list">
+                  <li><span>01</span><div><strong>local_demo 不是 LLM</strong><p>它按确定性规则检索、抽取、拒答和调用工具；不能宣称具备模型自主规划能力。</p></div></li>
+                  <li><span>02</span><div><strong>SQLite 仅用于本地演示</strong><p>它不是 PostgreSQL/pgvector 或 HNSW 的生产替代，也不代表并发与大规模检索表现。</p></div></li>
+                  <li><span>03</span><div><strong>评估是小样本离线结果</strong><p>12 条端到端样本不能推断线上准确率；41 条检索指标与端到端内部 10 条检索子集需分开解释。</p></div></li>
+                  <li><span>04</span><div><strong>生产路径边界</strong><p>PostgreSQL、pgvector、Redis 与 BGE 在生产环境的表现需在对应 Docker 环境补验证；本机默认用 SQLite + hash 演示向量。</p></div></li>
+                  <li><span>05</span><div><strong>SSE 模式差异</strong><p>真实 LLM 模式走 LangGraph astream 真 token 流；local_demo 只能整段一次推送。/api/chat/stream 仅支持 single；控制台主流程使用非流式 /api/chat。</p></div></li>
+                  <li><span>06</span><div><strong>企业安全为可验证能力</strong><p>API Key + admin/user 角色、全链路 tenant 隔离、审计日志、限流、错误脱敏、live/ready 探针与 /metrics 已实现；限流为进程内实现，多副本需切 Redis；Docker 与 PostgreSQL 生产路径仍需在对应环境补验证。</p></div></li>
+                </ul>
+              </section>
+              <section class="card highlights-card">
+                <div class="card-header compact"><div><h2>值得展开的技术亮点</h2></div><svg class="icon header-icon"><use href="#i-spark"></use></svg></div>
+                <div class="highlight-list">
+                  <div><span>01</span><p><strong>混合检索 + RRF</strong>融合语义与关键词信号，避免不同分数量纲直接相加。</p></div>
+                  <div><span>02</span><p><strong>父子分层分块</strong>Child 提升命中精度，Parent 为答案生成补全上下文。</p></div>
+                  <div><span>03</span><p><strong>结构化 Agent 轨迹</strong>路由、LLM、检索与工具的参数、耗时、状态均可观察。</p></div>
+                  <div><span>04</span><p><strong>统一日志与评测口径</strong>将检索排名、延迟、Token 和历史样本放到同一演示闭环。</p></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal" id="reset-dialog" aria-labelledby="reset-dialog-title">
+    <form method="dialog" class="modal-shell">
+      <span class="modal-icon danger"><svg class="icon"><use href="#i-trash"></use></svg></span>
+      <h2 id="reset-dialog-title">重置演示数据？</h2>
+      <p>此操作会清空并重新导入当前 SQLite 演示库中的文档、分块与问答日志。<strong>不会影响 PostgreSQL 数据。</strong></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" value="cancel" type="submit">取消</button>
+        <button class="btn btn-danger" id="confirm-reset-button" value="default" type="button"><span class="btn-spinner"></span><span class="btn-label">确认重置</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="auth-dialog" aria-labelledby="auth-dialog-title">
+    <form method="dialog" class="modal-shell">
+      <span class="modal-icon auth"><svg class="icon"><use href="#i-shield"></use></svg></span>
+      <h2 id="auth-dialog-title">访问身份</h2>
+      <p id="auth-dialog-status">正在读取鉴权状态…</p>
+      <label class="sr-only" for="api-key-input">API Key</label>
+      <input class="auth-key-input" id="api-key-input" type="password" autocomplete="off" maxlength="200" placeholder="X-API-Key（仅保存在本标签页会话）">
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="clear-api-key-button" type="button">清除 Key</button>
+        <button class="btn btn-primary" id="save-api-key-button" type="button">保存并连接</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: eka-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eka
+      POSTGRES_PASSWORD: eka_dev_pwd
+      POSTGRES_DB: eka
+    ports:
+      - "5433:5432"
+    volumes:
+      - eka_pgdata:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eka -d eka"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: eka-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - eka_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    container_name: eka-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # 生产强制校验：需要真实 LLM_API_KEY、API_KEYS、PostgreSQL、关闭演示数据
+      APP_ENV: production
+      APP_DB_BACKEND: postgres
+      DATABASE_URL: postgresql://eka:eka_dev_pwd@postgres:5432/eka
+      AUTO_SEED_DEMO: "false"
+      EMBEDDING_MODEL_PATH: /app/models/bge-small-zh-v1.5
+      API_KEYS: ${API_KEYS:?请在 .env 中配置 API_KEYS（格式 key:tenant:role[:name]）}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+      ENABLE_DOCS: ${ENABLE_DOCS:-false}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  eka_pgdata:
+  eka_redisdata:
