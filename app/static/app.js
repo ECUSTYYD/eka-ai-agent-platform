@@ -1204,7 +1204,14 @@
     const subset = e2e["检索指标"] || e2e.retrieval_metrics || e2e.retrieval;
     const subsetEntries = historyMetricEntries(subset || {});
     const e2eSource = sourceFileOf(e2eRaw, "eval/eval_result.json", history, "end_to_end");
-    paint(elements.historyE2EBody, html`${metricGrid(e2eMetrics, "e2e-metrics")}${subsetEntries.length ? html`<div class="subset-box"><div class="subset-title">同一结果文件内的“检索指标”子集</div><div class="subset-grid">${subsetEntries.sort(metricOrder).map(function (entry) { return html`<span>${metricLabel(entry[0])}<strong>${display(entry[1])}</strong></span>`; })}</div><p>这是 12 条端到端评估中 10 条可答样本的检索子集，不是上方 41 条检索集。</p></div>` : ""}<div class="history-source">${icon("file")}<span>来源文件：<code>${e2eSource}</code><br>12 条端到端小样本（10 条可答、2 条不可答），不代表线上准确率。</span></div><details class="raw-disclosure history-raw"><summary>${icon("file")}查看原始 JSON<svg class="icon chevron"><use href="#i-chevron"></use></svg></summary><div class="trace-body"><pre class="trace-args">${prettyJSON(e2eRaw)}</pre></div></details>`);
+    const e2eTotal = display(e2eMetrics["总样本数"], "—");
+    const e2eAnswerable = display(e2eMetrics["可答样本数"], "—");
+    const e2eUnanswerable = display(e2eMetrics["不可答样本数"], "—");
+    const hardEntries = historyMetricEntries(e2eMetrics["困难子集指标"] || {});
+    const hardBlock = hardEntries.length ? html`<div class="subset-box"><div class="subset-title">困难子集（多跳/计算/近似陷阱）</div><div class="subset-grid">${hardEntries.sort(metricOrder).map(function (entry) { return html`<span>${metricLabel(entry[0])}<strong>${display(entry[1])}</strong></span>`; })}</div><p>困难子集样本量小、置信区间更宽；按数据集 difficulty="hard" 自动统计。</p></div>` : "";
+    const ablationEntries = historyMetricEntries(e2e["对照消融"] || {});
+    const ablationBlock = ablationEntries.length ? html`<div class="subset-box"><div class="subset-title">对照消融（去掉拒答约束 · 同一批不可答题）</div><div class="subset-grid">${ablationEntries.sort(metricOrder).map(function (entry) { return html`<span>${metricLabel(entry[0])}<strong>${display(entry[1])}</strong></span>`; })}</div><p>仅把系统提示换成「可结合常识尽量回答」，用于验证幻觉指标能检出硬答；不代表线上配置。</p></div>` : "";
+    paint(elements.historyE2EBody, html`${metricGrid(e2eMetrics, "e2e-metrics")}${hardBlock}${ablationBlock}${subsetEntries.length ? html`<div class="subset-box"><div class="subset-title">同一结果文件内的“检索指标”子集</div><div class="subset-grid">${subsetEntries.sort(metricOrder).map(function (entry) { return html`<span>${metricLabel(entry[0])}<strong>${display(entry[1])}</strong></span>`; })}</div><p>这是 ${e2eTotal} 条端到端评估中 ${e2eAnswerable} 条可答样本的检索子集，不是上方 41 条历史检索集。</p></div>` : ""}<div class="history-source">${icon("file")}<span>来源文件：<code>${e2eSource}</code><br>${e2eTotal} 条端到端样本（${e2eAnswerable} 条可答、${e2eUnanswerable} 条不可答），离线标注，不代表线上准确率。</span></div><details class="raw-disclosure history-raw"><summary>${icon("file")}查看原始 JSON<svg class="icon chevron"><use href="#i-chevron"></use></svg></summary><div class="trace-body"><pre class="trace-args">${prettyJSON(e2eRaw)}</pre></div></details>`);
   }
 
   async function loadHistory() {

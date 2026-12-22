@@ -28,7 +28,7 @@ DB_PATH = "lessons/data/vectors.db"
 #   content   原文（检索命中后要拿给 LLM 看）
 #   embedding 向量本体，以 float32 二进制（BLOB）存储
 #
-# 面试点：向量为什么不用 JSON 文本存？
+# 向量为什么不用 JSON 文本存？
 #   512 维 float 存成文本约 5KB，存成 float32 二进制只有 2KB，
 #   且二进制可以直接被 numpy 零拷贝解析，速度快几十倍。
 conn = sqlite3.connect(DB_PATH)
@@ -113,7 +113,7 @@ print(f"query: {query}\n")
 for rank, (score, content) in enumerate(search(query), 1):
     print(f"  TOP{rank}  相似度 {score:.4f}  {content[:38]}...")
 
-# ========== ⑤ 暴力扫描 vs 向量索引（面试核心）==========
+# ========== ⑤ 暴力扫描 vs 向量索引 ==========
 # 我们刚才的做法叫"暴力扫描"（brute force / flat search）：
 #   每次查询都把全部 N 个向量读出来算一遍距离，复杂度 O(N·d)
 #   7 条无所谓；100 万条 × 512 维 = 每次查询 5 亿次乘加，秒级都够呛。

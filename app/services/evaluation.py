@@ -81,6 +81,20 @@ def historical_results() -> dict:
         },
         "end_to_end": {
             **e2e,
-            "scope": "原环境历史参考：12 条样本（10 可答 + 2 不可答），来自 eval/eval_result.json；样本较小，不承诺跨环境复现",
+            "scope": _e2e_scope(e2e),
         },
     }
+
+
+def _e2e_scope(e2e: dict) -> str:
+    """口径随 eval_result.json 实际样本数生成，避免写死旧样本量。"""
+    metrics = e2e.get("端到端指标") if isinstance(e2e.get("端到端指标"), dict) else e2e
+    total = metrics.get("总样本数")
+    answerable = metrics.get("可答样本数")
+    unanswerable = metrics.get("不可答样本数")
+    if total and answerable is not None and unanswerable is not None:
+        return (
+            f"最近一次运行：{total} 条端到端样本（{answerable} 可答 + {unanswerable} 不可答），"
+            "来自 eval/eval_result.json；单份员工手册离线标注，不等于线上准确率，不承诺跨环境复现"
+        )
+    return "历史参考：来自 eval/eval_result.json；样本与运行环境未记录，不承诺跨环境复现"

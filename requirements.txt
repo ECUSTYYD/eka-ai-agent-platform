@@ -3,7 +3,7 @@
 fastapi==0.162.0
 # uvicorn 是 ASGI 服务器，用来跑 FastAPI 应用
 uvicorn[standard]==0.54.0
-# pydantic-settings：通过 .env 文件管理配置，面试时可讲"配置与代码分离"
+# pydantic-settings：通过 .env 文件管理配置，实现配置与代码分离
 pydantic-settings==2.16.2
 
 # ===== LLM & Agent 编排 =====

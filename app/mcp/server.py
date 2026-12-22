@@ -3,7 +3,7 @@
 启动方式（被 client 作为子进程拉起）：
     python -m app.mcp.server
 
-面试要点：MCP Server 与主应用解耦，这里演示了"工具独立成服务"的能力；
+MCP Server 与主应用解耦，这里演示了"工具独立成服务"的能力；
 calculate 复用主应用的 AST 白名单计算器，避免参考实现里 eval 的注入风险。
 """
 

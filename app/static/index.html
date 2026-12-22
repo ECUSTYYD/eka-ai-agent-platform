@@ -53,7 +53,7 @@
 
       <div class="environment-chip">
         <span class="env-dot"></span>
-        <span>面试演示环境</span>
+        <span>演示环境</span>
         <span class="env-version">v1.0</span>
       </div>
 
@@ -381,9 +381,9 @@
               <div id="history-retrieval-body"><div class="loading-block"><span class="spinner"></span><p>读取历史结果…</p></div></div>
             </section>
             <section class="card history-card" id="history-e2e-card">
-              <div class="card-header"><div><h2>12 条端到端评估</h2><p>10 条可答 + 2 条不可答 · 小样本离线评估</p></div><span class="history-tag indigo">E2E</span></div>
+              <div class="card-header"><div><h2>端到端评估（208 条）</h2><p>95 条可答 + 113 条不可答（含困难/对抗子集 103 条） · 离线评估</p></div><span class="history-tag indigo">E2E</span></div>
               <div id="history-e2e-body"><div class="loading-block"><span class="spinner"></span><p>读取历史结果…</p></div></div>
-              <div class="scope-warning"><svg class="icon"><use href="#i-alert"></use></svg><span>其中“可答样本数 10”属于端到端文件内部的检索子集，不能与左侧 41 条检索结果混用。</span></div>
+              <div class="scope-warning"><svg class="icon"><use href="#i-alert"></use></svg><span>其中“可答样本数 95”属于端到端文件内部的检索子集，不能与左侧 41 条历史检索结果混用。</span></div>
             </section>
           </div>
 
@@ -459,7 +459,7 @@
                 <li><span class="time">0:40–1:30</span><div><h3>知识库：让检索过程可见</h3><p>展示文档与 Parent/Child 分块，运行“年假”检索，依次切换向量、BM25、RRF、精排与 Parent，解释为什么不能只看最终答案。</p></div></li>
                 <li><span class="time">1:30–2:20</span><div><h3>单 Agent：答案、引用与工具</h3><p>提问“入职满三年有几天年假”，展开来源与执行轨迹；再问“250*3”，指出 calculator 的参数、耗时、状态和结果。</p></div></li>
                 <li><span class="time">2:20–3:00</span><div><h3>多智能体：展示分诊差异</h3><p>切换 multi，再问计算或制度问题，展示 route、实际专家和专家工具边界。规则分诊时明确说这是本地演示策略，不是 LLM 自主推理。</p></div></li>
-                <li><span class="time">3:00–3:50</span><div><h3>评测与监控：用数字收口</h3><p>运行当前环境的快速检索评测，再查看下方历史参考；明确本次结果与历史数字可能因 Embedding/配置不同而不同，并区分 12 条端到端小样本与 41 条检索集。</p></div></li>
+                <li><span class="time">3:00–3:50</span><div><h3>评测与监控：用数字收口</h3><p>运行当前环境的快速检索评测，再查看下方历史参考；明确本次结果与历史数字可能因 Embedding/配置不同而不同，并区分 208 条端到端评估（含困难/对抗子集）与 41 条历史检索集。</p></div></li>
                 <li><span class="time">3:50–4:20</span><div><h3>主动讲边界</h3><p>说明 SQLite 仍为零依赖演示、PostgreSQL/pgvector + Redis 已用 Docker 容器实测（hash 向量 + local_demo 口径）、样本量有限，以及 local_demo 与真实 LLM 的差别。</p></div></li>
               </ol>
             </section>
@@ -470,7 +470,7 @@
                 <ul class="boundary-list">
                   <li><span>01</span><div><strong>local_demo 不是 LLM</strong><p>它按确定性规则检索、抽取、拒答和调用工具；不能宣称具备模型自主规划能力。</p></div></li>
                   <li><span>02</span><div><strong>SQLite 仅用于本地演示</strong><p>它不是 PostgreSQL/pgvector 或 HNSW 的生产替代，也不代表并发与大规模检索表现。</p></div></li>
-                  <li><span>03</span><div><strong>评估是小样本离线结果</strong><p>12 条端到端样本不能推断线上准确率；41 条检索指标与端到端内部 10 条检索子集需分开解释。</p></div></li>
+                  <li><span>03</span><div><strong>评估是小样本离线结果</strong><p>208 条端到端样本（95 可答 + 113 不可答，含 103 条困难/对抗子集）不能推断线上准确率；41 条历史检索指标与端到端内部 95 条检索子集需分开解释。去掉拒答约束的对照消融幻觉率 42.48%，用于验证幻觉指标有效。</p></div></li>
                   <li><span>04</span><div><strong>生产路径边界</strong><p>PostgreSQL + pgvector + Redis 已在本机 Docker 容器实测（建表 / 检索 / 缓存 / 日志）；真实 BGE 与 LLM 的组合、高并发与大规模向量性能仍需在目标环境压测。</p></div></li>
                   <li><span>05</span><div><strong>SSE 模式差异</strong><p>真实 LLM 模式走 LangGraph astream 真 token 流；local_demo 只能整段一次推送。/api/chat/stream 仅支持 single；控制台主流程使用非流式 /api/chat。</p></div></li>
                   <li><span>06</span><div><strong>企业安全为可验证能力</strong><p>API Key + admin/user 角色、全链路 tenant 隔离、审计日志、限流、错误脱敏、live/ready 探针与 /metrics 已实现；限流为进程内实现，多副本需切 Redis；Docker Compose 与 PostgreSQL + pgvector + Redis 路径已本地实测。</p></div></li>

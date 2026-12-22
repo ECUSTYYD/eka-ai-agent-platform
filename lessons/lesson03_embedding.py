@@ -18,7 +18,7 @@ from sentence_transformers import SentenceTransformer
 
 # ========== ① 加载 Embedding 模型 ==========
 # bge-small-zh-v1.5：智源（BAAI）开源的中文向量模型，2400万参数，约 100MB
-# 面试常问：为什么用 BGE 而不是 OpenAI embedding？
+# 为什么用 BGE 而不是 OpenAI embedding？
 #   1. 本地跑，零调用成本、零网络延迟、数据不出内网（金融/政企刚需）
 #   2. 中文效果在 C-MTEB 榜单上同级别领先
 #   3. small 版本 CPU 就能跑，适合个人项目；生产可换 bge-large
@@ -67,7 +67,7 @@ print(f"共 {len(chunks)} 个 chunk，开始编码...\n")
 # model.encode 把每段文字变成一个向量。
 # bge-small-zh 输出 512 维，即每段文字 = 512 个浮点数
 # normalize_embeddings=True：把向量长度归一化为 1
-#   归一化后，余弦相似度 = 向量点积，计算更快（面试细节点）
+#   归一化后，余弦相似度 = 向量点积，计算更快
 chunk_vecs = model.encode(chunks, normalize_embeddings=True)
 
 print(f"每个 chunk 被编码成 {chunk_vecs.shape[1]} 维向量")
